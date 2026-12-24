@@ -274,8 +274,10 @@ function NetIncomeByYear(): React.JSX.Element {
   // default for start and end year
   const today = new Date()
   today.setUTCMinutes(today.getUTCMinutes() - today.getTimezoneOffset())
+
+  // show this year + past 5 years by default
   const startYearDefault = today.getUTCFullYear() - 5
-  const endYearDefault = today.getUTCFullYear() - 1
+  const endYearDefault = today.getUTCFullYear()
 
   const [open, setOpen] = useState(false)
   const [startYearInput, setStartYearInput] = useState(startYearDefault)

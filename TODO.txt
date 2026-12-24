@@ -1,6 +1,5 @@
-1.2.0+
+1.2.0
 -----
-Net Income Current Year
 Income / Expense Totals
 Global filter selection memory
 Payment detail page
