@@ -1,9 +1,14 @@
 1.2.0+
 -----
-Lib major versions
+Net Income Current Year
+Income / Expense Totals
 Global filter selection memory
-Category page
 Payment detail page
+Lib major versions
+
+1.3.0+
+-----
+Category page
 Data export utility
 Darkmode
 Database
