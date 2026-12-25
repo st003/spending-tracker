@@ -92,18 +92,18 @@ function FilterDialog({ open, setOpen, month, monthInput, setMonthInput, handleA
   )
 }
 
-interface ExpensesProps {
-  expenseData: PaymentCategory[]
-}
-
 interface IncomeProps {
   incomeData: PaymentCategory[]
 }
 
 function Income({ incomeData }: IncomeProps): React.JSX.Element {
+
+  const total = incomeData.reduce((sum, data) => sum + data.value, 0)
+  const title = `Income - $${(total / 100.0).toFixed(2)}`
+
   return (
     <Card variant='outlined'>
-      <CardHeader title='Income' />
+      <CardHeader title={title} />
       <CardContent>
         <PaymentCategoryPieChartProps data={incomeData} pos={true} />
       </CardContent>
@@ -111,10 +111,18 @@ function Income({ incomeData }: IncomeProps): React.JSX.Element {
   )
 }
 
+interface ExpensesProps {
+  expenseData: PaymentCategory[]
+}
+
 function Expenses({ expenseData }: ExpensesProps): React.JSX.Element {
+
+  const total = expenseData.reduce((sum, data) => sum + data.value, 0)
+  const title = `Expenses - $${(total / 100.0).toFixed(2)}`
+
   return (
     <Card variant='outlined'>
-      <CardHeader title='Expenses' />
+      <CardHeader title={title} />
       <CardContent>
         <PaymentCategoryPieChartProps data={expenseData} pos={false} />
       </CardContent>
