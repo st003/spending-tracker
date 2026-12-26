@@ -4,6 +4,7 @@ import log from 'electron-log/renderer'
 
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos'
+import EditIcon from '@mui/icons-material/Edit';
 import MoreVertIcon from '@mui/icons-material/MoreVert'
 
 import Button from '@mui/material/Button'
@@ -140,6 +141,23 @@ function AmountCell({ amount }: AmountCellProps): React.JSX.Element {
   return <span className={color}>{value}</span>
 }
 
+function EditCell(): React.JSX.Element {
+  return (
+    <IconButton
+      aria-label='edit'
+      size='small'
+      sx={{
+        opacity: 0.0,
+        '&:hover': {
+          opacity: 1.0
+        }
+      }}
+    >
+      <EditIcon />
+    </IconButton>
+  )
+}
+
 interface PaymentItemsTableProps {
   payments: Payment[]
 }
@@ -165,6 +183,9 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
       </TableSortLabel>
     </TableCell>
   ))
+
+  // append blank header column
+  itemTableHeaderCells.push(<TableCell></TableCell>)
 
   function handleOrderBy(_: React.MouseEvent, label: PaymentProperty) {
     if (orderByProperty !== label) {
@@ -204,6 +225,9 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
         <AmountCell amount={exp.amount} />
       </TableCell>
       <TableCell>{formatDateYYYYMMDD(exp.date)}</TableCell>
+      <TableCell>
+        <EditCell />
+      </TableCell>
     </TableRow>
   ))
 
