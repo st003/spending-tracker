@@ -17,7 +17,7 @@ import DialogTitle from '@mui/material/DialogTitle'
 import Grid from '@mui/material/Grid'
 import IconButton from '@mui/material/IconButton'
 
-import PaymentCategoryPieChartProps from '../components/PaymentCategoryPieChartProps'
+import PaymentCategoryPieChartProps from '../components/PaymentCategoryPieChart'
 import NetIncome from '../components/NetIncome'
 
 import { formatMonthLabel, getLastMonth, getSumOfPaymentsByCategory } from '../utils'

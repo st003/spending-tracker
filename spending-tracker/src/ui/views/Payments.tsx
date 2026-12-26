@@ -27,7 +27,7 @@ import TableRow from '@mui/material/TableRow'
 import TableSortLabel from '@mui/material/TableSortLabel'
 
 import CopyContainer from '../components/CopyContainer'
-import PaymentCategoryPieChartProps from '../components/PaymentCategoryPieChartProps'
+import PaymentCategoryPieChartProps from '../components/PaymentCategoryPieChart'
 
 import {
   capitalize,
