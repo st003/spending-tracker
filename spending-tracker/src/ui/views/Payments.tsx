@@ -4,7 +4,7 @@ import log from 'electron-log/renderer'
 
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos'
-import EditIcon from '@mui/icons-material/Edit';
+import EditIcon from '@mui/icons-material/Edit'
 import MoreVertIcon from '@mui/icons-material/MoreVert'
 
 import Button from '@mui/material/Button'
@@ -26,7 +26,6 @@ import TableHead from '@mui/material/TableHead'
 import TablePagination from '@mui/material/TablePagination'
 import TableRow from '@mui/material/TableRow'
 import TableSortLabel from '@mui/material/TableSortLabel'
-import TextField from '@mui/material/TextField';
 
 import CopyContainer from '../components/CopyContainer'
 import PaymentCategoryPieChartProps from '../components/PaymentCategoryPieChart'
@@ -167,6 +166,7 @@ interface EditPaymentDialogProps {
 function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProps): React.JSX.Element {
 
   const [description, setDescription] = useState(payment?.description ?? '')
+  const [date, setDate] = useState((payment?.date) ? formatDateYYYYMMDD(payment.date) : '')
 
   return (
     <Dialog
@@ -177,12 +177,19 @@ function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProp
       <DialogTitle>Edit Payment</DialogTitle>
       <DialogContent>
         <FormGroup>
-          <TextField
-            label='Description'
-            multiline
+          <label className='FormLabel'>Description</label>
+          <input
+            className='FormInput'
             value={description}
             onChange={event => setDescription(event.target.value)}
-          ></TextField>
+          />
+          <label className='FormLabel'>Date</label>
+          <input
+            className='FormInput'
+            type='date'
+            value={date}
+            onChange={event => setDate(event.target.value)}
+          />
         </FormGroup>
       </DialogContent>
       <DialogActions>
