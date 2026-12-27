@@ -39,6 +39,14 @@
     color: rgb(239, 83, 80);
 }
 
+.EditBtn {
+    opacity: 0.0;
+}
+
+.EditBtn:hover {
+    opacity: 1.0;
+}
+
 .PaymentsTablePagination p {
     margin-bottom: 0;
 }

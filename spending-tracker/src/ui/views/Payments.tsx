@@ -141,20 +141,49 @@ function AmountCell({ amount }: AmountCellProps): React.JSX.Element {
   return <span className={color}>{value}</span>
 }
 
-function EditCell(): React.JSX.Element {
+interface EditCellProps {
+  handleClick: () => void
+}
+
+function EditCell({ handleClick }: EditCellProps): React.JSX.Element {
   return (
     <IconButton
       aria-label='edit'
+      className='EditBtn'
       size='small'
-      sx={{
-        opacity: 0.0,
-        '&:hover': {
-          opacity: 1.0
-        }
-      }}
+      onClick={handleClick}
     >
       <EditIcon />
     </IconButton>
+  )
+}
+
+interface EditPaymentDialogProps {
+  open: boolean
+  handleClose: () => void
+}
+
+function EditPaymentDialog({ open, handleClose }: EditPaymentDialogProps): React.JSX.Element {
+  return (
+    <Dialog
+      fullWidth
+      maxWidth='sm'
+      open={open}
+    >
+      <DialogTitle>Edit Payment</DialogTitle>
+      <DialogContent>
+        <FormGroup>
+          <label>Description</label>
+          <div className='inputContainer'>
+            <input/>
+          </div>
+        </FormGroup>
+      </DialogContent>
+      <DialogActions>
+        <Button>Save</Button>
+        <Button onClick={handleClose}>Close</Button>
+      </DialogActions>
+    </Dialog>
   )
 }
 
@@ -168,6 +197,8 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
   const [orderByDirection, setOrderByDirection] = useState<OrderByDirection>('desc')
   const [pageNumber, setPageNumber] = useState(0)
   const [rowsPerPage, setRowsPerPage] = useState(10)
+
+  const [showEditDialog, setShowEditDialog] = useState(false)
 
   const itemTableHeaderCells = LABELS.map(label => (
     <TableCell
@@ -206,6 +237,14 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
     setPageNumber(0)
   }
 
+  function handleEditPayment() {
+    setShowEditDialog(true)
+  }
+
+  function handleEditPaymentClose() {
+    setShowEditDialog(false)
+  }
+
   // controls the data to be displayed in the table
   const visibleRows = useMemo(() => {
     return payments
@@ -226,7 +265,7 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
       </TableCell>
       <TableCell>{formatDateYYYYMMDD(exp.date)}</TableCell>
       <TableCell>
-        <EditCell />
+        <EditCell handleClick={handleEditPayment}/>
       </TableCell>
     </TableRow>
   ))
@@ -258,6 +297,10 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
           rowsPerPageOptions={[10, 25, 50]}
         />
       </CardContent>
+      <EditPaymentDialog
+        open={showEditDialog}
+        handleClose={handleEditPaymentClose}
+      />
     </Card>
   )
 }
