@@ -26,6 +26,7 @@ import TableHead from '@mui/material/TableHead'
 import TablePagination from '@mui/material/TablePagination'
 import TableRow from '@mui/material/TableRow'
 import TableSortLabel from '@mui/material/TableSortLabel'
+import TextField from '@mui/material/TextField';
 
 import CopyContainer from '../components/CopyContainer'
 import PaymentCategoryPieChartProps from '../components/PaymentCategoryPieChart'
@@ -159,10 +160,14 @@ function EditCell({ handleClick }: EditCellProps): React.JSX.Element {
 
 interface EditPaymentDialogProps {
   open: boolean
+  payment: Payment|null
   handleClose: () => void
 }
 
-function EditPaymentDialog({ open, handleClose }: EditPaymentDialogProps): React.JSX.Element {
+function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProps): React.JSX.Element {
+
+  const [description, setDescription] = useState(payment?.description ?? '')
+
   return (
     <Dialog
       fullWidth
@@ -172,8 +177,12 @@ function EditPaymentDialog({ open, handleClose }: EditPaymentDialogProps): React
       <DialogTitle>Edit Payment</DialogTitle>
       <DialogContent>
         <FormGroup>
-          <label className='FormLabel'>Description</label>
-          <input className='FormInput' />
+          <TextField
+            label='Description'
+            multiline
+            value={description}
+            onChange={event => setDescription(event.target.value)}
+          ></TextField>
         </FormGroup>
       </DialogContent>
       <DialogActions>
@@ -196,6 +205,7 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
   const [showEditDialog, setShowEditDialog] = useState(false)
+  const [selectedPayment, setSelectedPayment] = useState<Payment|null>(null)
 
   const itemTableHeaderCells = LABELS.map(label => (
     <TableCell
@@ -234,11 +244,13 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
     setPageNumber(0)
   }
 
-  function handleEditPayment() {
+  function handleEditPayment(payment: Payment) {
+    setSelectedPayment(payment)
     setShowEditDialog(true)
   }
 
   function handleEditPaymentClose() {
+    setSelectedPayment(null)
     setShowEditDialog(false)
   }
 
@@ -251,18 +263,18 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
   },
   [payments, pageNumber, rowsPerPage, orderByProperty, orderByDirection])
 
-  const itemRows = visibleRows.map(exp => (
-    <TableRow key={exp.id}>
-      <TableCell>{exp.description}</TableCell>
+  const itemRows = visibleRows.map(p => (
+    <TableRow key={p.id}>
+      <TableCell>{p.description}</TableCell>
       <TableCell>
-        <CopyContainer value={exp.category} toolTipPlacement='left' />
+        <CopyContainer value={p.category} toolTipPlacement='left' />
       </TableCell>
       <TableCell>
-        <AmountCell amount={exp.amount} />
+        <AmountCell amount={p.amount} />
       </TableCell>
-      <TableCell>{formatDateYYYYMMDD(exp.date)}</TableCell>
+      <TableCell>{formatDateYYYYMMDD(p.date)}</TableCell>
       <TableCell>
-        <EditCell handleClick={handleEditPayment}/>
+        <EditCell handleClick={() => handleEditPayment(p)}/>
       </TableCell>
     </TableRow>
   ))
@@ -295,7 +307,9 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
         />
       </CardContent>
       <EditPaymentDialog
+        key={selectedPayment?.id}
         open={showEditDialog}
+        payment={selectedPayment}
         handleClose={handleEditPaymentClose}
       />
     </Card>
