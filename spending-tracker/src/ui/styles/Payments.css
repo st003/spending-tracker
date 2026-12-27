@@ -23,6 +23,7 @@
 .EditCell {
     display: flex;
     align-items: center;
+    width: 2rem;
 }
 
 .EditCell span {
@@ -30,7 +31,7 @@
 }
 
 .EditBtn {
-    opacity: 0.0;
+    opacity: 0.25;
 }
 
 .EditBtn:hover {

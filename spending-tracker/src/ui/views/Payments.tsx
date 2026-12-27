@@ -166,6 +166,7 @@ interface EditPaymentDialogProps {
 function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProps): React.JSX.Element {
 
   const [description, setDescription] = useState(payment?.description ?? '')
+  const [category, setCategory] = useState(payment?.category ?? '')
   const [amount, setAmount] = useState((payment?.amount ?? 0.00) / 100)
   const [date, setDate] = useState((payment?.date) ? formatDateYYYYMMDD(payment.date) : '')
 
@@ -184,6 +185,14 @@ function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProp
             value={description}
             onChange={event => setDescription(event.target.value)}
           />
+          <label className='FormLabel'>Category</label>
+          <select
+            className='FormInput'
+            value={category}
+            onChange={event => setCategory(event.target.value)}
+          >
+            <option></option>
+          </select>
           <label className='FormLabel'>Amount</label>
           <input
             className='FormInput'
