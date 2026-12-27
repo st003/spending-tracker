@@ -75,14 +75,13 @@ function FilterDialog({ open, setOpen, month, monthInput, setMonthInput, handleA
       <DialogTitle>Filter Settings</DialogTitle>
       <DialogContent className='PaymentsFilterDialogBody'>
         <FormGroup>
-          <label>Month</label>
-          <div className='inputContainer'>
-            <input
-              type='month'
-              value={monthInput}
-              onChange={handleMonthSelectionChange}
-            />
-          </div>
+          <label className='FormLabel'>Month</label>
+          <input
+            className='FormInput'
+            type='month'
+            value={monthInput}
+            onChange={handleMonthSelectionChange}
+          />
         </FormGroup>
       </DialogContent>
       <DialogActions>
@@ -173,10 +172,8 @@ function EditPaymentDialog({ open, handleClose }: EditPaymentDialogProps): React
       <DialogTitle>Edit Payment</DialogTitle>
       <DialogContent>
         <FormGroup>
-          <label>Description</label>
-          <div className='inputContainer'>
-            <input/>
-          </div>
+          <label className='FormLabel'>Description</label>
+          <input className='FormInput' />
         </FormGroup>
       </DialogContent>
       <DialogActions>

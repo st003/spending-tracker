@@ -52,3 +52,19 @@ footer {
     margin: 0 0.75rem;
     border-top: 1px solid lightgray;
 }
+
+/* forms */
+
+.FormLabel {
+    margin-bottom: 0.5rem;
+}
+
+.FormInput {
+    display: block;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border: solid 1px rgba(0, 0, 0, 0.12);
+    border-radius: 0.25rem;
+    font-size: 1rem;
+    font-family: Arial, Helvetica, sans-serif;
+}

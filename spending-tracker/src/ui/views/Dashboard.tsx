@@ -25,6 +25,7 @@ import { formatMonthLabel, getLastMonth, getSumOfPaymentsByCategory } from '../u
 import '../styles/Dashboard.css'
 
 import type { PaymentCategory, IncomeExpense } from '../types'
+import { FormGroup } from '@mui/material'
 
 function NetIncomeByMonth(): React.JSX.Element {
 
@@ -121,23 +122,23 @@ function NetIncomeByMonth(): React.JSX.Element {
         open={open}
       >
         <DialogTitle>Filter Settings</DialogTitle>
-        <DialogContent className='NetIncomeFilters'>
-          <label>Start Month</label>
-          <div className='inputContainer'>
+        <DialogContent>
+          <FormGroup>
+            <label className='FormLabel'>Start Month</label>
             <input
+              className='FormInput'
               type='month'
               value={startMonthInput}
               onChange={handleStartMonthChange}
-            />
-          </div>
-          <label>End Month</label>
-          <div className='inputContainer'>
+              />
+            <label className='FormLabel'>End Month</label>
             <input
+              className='FormInput'
               type='month'
               value={endMonthInput}
               onChange={handleEndMonthChange}
-            />
-          </div>
+              />
+          </FormGroup>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => handleApply(startMonthInput, endMonthInput)}>Apply</Button>
@@ -175,15 +176,16 @@ function ExpensesFilterDialog({ monthSelection, open, setOpen, monthInputValue, 
       open={open}
     >
       <DialogTitle>Filter Settings</DialogTitle>
-      <DialogContent className='ExpensesFilterDialogBody'>
-        <label>Month</label>
-        <div className='inputContainer'>
+      <DialogContent>
+        <FormGroup>
+          <label className='FormLabel'>Month</label>
           <input
+            className='FormInput'
             type='month'
             value={monthInputValue}
             onChange={handleMonthSelectionChange}
           />
-        </div>
+        </FormGroup>
       </DialogContent>
       <DialogActions>
         <Button onClick={() => handleApply(monthInputValue)}>Apply</Button>
@@ -363,23 +365,23 @@ function NetIncomeByYear(): React.JSX.Element {
         open={open}
       >
         <DialogTitle>Filter Settings</DialogTitle>
-        <DialogContent className='NetIncomeFilters'>
-          <label>Start Year</label>
-          <div className='inputContainer'>
+        <DialogContent>
+          <FormGroup>
+            <label className='FormLabel'>Start Year</label>
             <input
+              className='FormInput'
               type='number'
               value={startYearInput}
               onChange={handleStartYearChange}
             />
-          </div>
-          <label>End Year</label>
-          <div className='inputContainer'>
+            <label className='FormLabel'>End Year</label>
             <input
+              className='FormInput'
               type='number'
               value={endYearInput}
               onChange={handleEndYearChange}
             />
-          </div>
+          </FormGroup>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => handleApply(startYearInput, endYearInput)}>Apply</Button>
