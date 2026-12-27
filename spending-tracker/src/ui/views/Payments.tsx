@@ -166,6 +166,7 @@ interface EditPaymentDialogProps {
 function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProps): React.JSX.Element {
 
   const [description, setDescription] = useState(payment?.description ?? '')
+  const [amount, setAmount] = useState((payment?.amount ?? 0.00) / 100)
   const [date, setDate] = useState((payment?.date) ? formatDateYYYYMMDD(payment.date) : '')
 
   return (
@@ -182,6 +183,14 @@ function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProp
             className='FormInput'
             value={description}
             onChange={event => setDescription(event.target.value)}
+          />
+          <label className='FormLabel'>Amount</label>
+          <input
+            className='FormInput'
+            type='number'
+            step='0.01'
+            value={amount}
+            onChange={event => setAmount(Number(event.target.value))}
           />
           <label className='FormLabel'>Date</label>
           <input
@@ -230,7 +239,14 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
   ))
 
   // append blank header column
-  itemTableHeaderCells.push(<TableCell></TableCell>)
+  itemTableHeaderCells.push((
+    <TableCell>
+      <div className='EditCell'>
+        <span>Edit</span>
+        <EditIcon fontSize='small'/>
+      </div>
+    </TableCell>
+  ))
 
   function handleOrderBy(_: React.MouseEvent, label: PaymentProperty) {
     if (orderByProperty !== label) {

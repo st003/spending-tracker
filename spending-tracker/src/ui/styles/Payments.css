@@ -20,6 +20,15 @@
     color: rgb(239, 83, 80);
 }
 
+.EditCell {
+    display: flex;
+    align-items: center;
+}
+
+.EditCell span {
+    margin-right: 0.25rem;
+}
+
 .EditBtn {
     opacity: 0.0;
 }
