@@ -1,15 +1,20 @@
+type Category = {
+  id: number
+  name: string
+}
+
 type Payment = {
-  id: number;
-  description: string;
-  category: string;
-  amount: number;
-  date: Date;
+  id: number
+  description: string
+  category: string
+  amount: number
+  date: Date
 }
 
 type NetIncome = {
-  income: number;
-  expense: number;
-  range: string;
+  income: number
+  expense: number
+  range: string
 }
 
 interface Window {
