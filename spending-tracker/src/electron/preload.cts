@@ -12,6 +12,7 @@ const { contextBridge, ipcRenderer } = require('electron')
 import type { IpcRendererEvent } from 'electron'
 
 // TODO: add type safety here
+
 contextBridge.exposeInMainWorld('electronAPI', {
   // menu actions
   openDocumentation: (callback: () => void) => {
@@ -26,5 +27,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // chart data
   getExpensesForMonth: (isoYYYYMM: string) => ipcRenderer.invoke('getExpensesForMonth', isoYYYYMM),
   getNetIncome: (range: 'month'|'year', start: string, end: string) => ipcRenderer.invoke('getNetIncome', range, start, end),
-  getPaymentsForMonth: (isoYYYYMM: string) => ipcRenderer.invoke('getPaymentsForMonth', isoYYYYMM)
+  getPaymentsForMonth: (isoYYYYMM: string) => ipcRenderer.invoke('getPaymentsForMonth', isoYYYYMM),
+  // categories
+  getAllCategories: () => ipcRenderer.invoke('getAllCategories')
 })

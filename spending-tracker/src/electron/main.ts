@@ -5,6 +5,7 @@ import log from 'electron-log/main.js'
 
 import { getPreloadScriptPath, initLogger, initMenu } from './setup.js'
 import { initDatabase } from './db/index.js'
+import { getAllCategories } from './services/categories.js'
 import { getExpensesForMonth, getPaymentsForMonth } from './services/payments.js'
 import { importData, selectImportFile } from './services/importer.js'
 import { getNetIncome } from './services/netIncome.js'
@@ -66,6 +67,15 @@ async function createWindow() {
   ipcMain.handle('getPaymentsForMonth', async (_, isoYYYYMM: string) => {
     try {
       return await getPaymentsForMonth(isoYYYYMM)
+    } catch (error) {
+      log.error(error)
+      return []
+    }
+  })
+
+  ipcMain.handle('getAllCategories', async () => {
+    try {
+      return await getAllCategories()
     } catch (error) {
       log.error(error)
       return []
