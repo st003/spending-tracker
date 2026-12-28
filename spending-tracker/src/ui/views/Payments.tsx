@@ -160,15 +160,23 @@ function EditCell({ handleClick }: EditCellProps): React.JSX.Element {
 interface EditPaymentDialogProps {
   open: boolean
   payment: Payment|null
+  categories: Category[]
   handleClose: () => void
 }
 
-function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProps): React.JSX.Element {
+function EditPaymentDialog({ open, payment, categories, handleClose }: EditPaymentDialogProps): React.JSX.Element {
 
   const [description, setDescription] = useState(payment?.description ?? '')
   const [category, setCategory] = useState(payment?.category ?? '')
   const [amount, setAmount] = useState((payment?.amount ?? 0.00) / 100)
   const [date, setDate] = useState((payment?.date) ? formatDateYYYYMMDD(payment.date) : '')
+
+  const categoryOptions = categories.map(c => (
+    <option
+      key={c.id}
+      value={c.name}
+    >{c.name}</option>
+  ))
 
   return (
     <Dialog
@@ -191,7 +199,7 @@ function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProp
             value={category}
             onChange={event => setCategory(event.target.value)}
           >
-            <option></option>
+            {categoryOptions}
           </select>
           <label className='FormLabel'>Amount</label>
           <input
@@ -220,9 +228,10 @@ function EditPaymentDialog({ open, payment, handleClose }: EditPaymentDialogProp
 
 interface PaymentItemsTableProps {
   payments: Payment[]
+  categories: Category[]
 }
 
-function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Element {
+function PaymentItemsTable({ payments, categories }: PaymentItemsTableProps): React.JSX.Element {
 
   const [orderByProperty, setOrderByProperty] = useState<PaymentProperty>('date')
   const [orderByDirection, setOrderByDirection] = useState<OrderByDirection>('desc')
@@ -249,7 +258,7 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
 
   // append blank header column
   itemTableHeaderCells.push((
-    <TableCell>
+    <TableCell key='edit'>
       <div className='EditCell'>
         <span>Edit</span>
         <EditIcon fontSize='small'/>
@@ -341,6 +350,7 @@ function PaymentItemsTable({ payments }: PaymentItemsTableProps): React.JSX.Elem
       <EditPaymentDialog
         key={selectedPayment?.id}
         open={showEditDialog}
+        categories={categories}
         payment={selectedPayment}
         handleClose={handleEditPaymentClose}
       />
@@ -353,15 +363,22 @@ export default function Payments(): React.JSX.Element {
   const [month, setMonth] = useState(getLastMonth())
   const [payments, setPayments] = useState<Payment[]>([])
   const [paymentsMonthLabel, setPaymentsMonthLabel] = useState(formatMonthLabel(month))
+  const [categories, setCategories] = useState<Category[]>([])
 
   useEffect(() => {
     (async () => {
       try {
         const payments: Payment[] = await window.electronAPI.getPaymentsForMonth(month)
+        const categories: Category[] = await window.electronAPI.getAllCategories()
+
         setPayments(payments)
+        setCategories(categories)
+
       } catch (error) {
         log.log(error)
+
         setPayments([])
+        setCategories([])
       }
     })()
   }, [])
@@ -445,7 +462,10 @@ export default function Payments(): React.JSX.Element {
           <Expenses expenseData={expenseData} />
         </Grid>
       </Grid>
-      <PaymentItemsTable payments={payments} />
+      <PaymentItemsTable
+        payments={payments}
+        categories={categories}
+      />
     </>
   )
 }

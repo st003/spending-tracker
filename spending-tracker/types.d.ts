@@ -25,6 +25,7 @@ interface Window {
     import: () => Promise<{ error: boolean, message: string }>,
     getExpensesForMonth: (isoYYYYMM: string) => Promise<Payment[]>,
     getNetIncome: (range: 'month'|'year', start: string, end: string) => Promise<NetIncome[]>,
-    getPaymentsForMonth: (isoYYYYMM: string) => Promise<Payment[]>
+    getPaymentsForMonth: (isoYYYYMM: string) => Promise<Payment[]>,
+    getAllCategories: () => Promise<Category[]>
   }
 }

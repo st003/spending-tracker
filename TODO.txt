@@ -1,12 +1,13 @@
 1.2.0
 -----
 Edit Payment details
+- category search
+Category Management & Analytics
 Global filter selection memory
 Lib major versions
 
 1.3.0+
 -----
-Category page
 Data export utility
 Darkmode
 Database
