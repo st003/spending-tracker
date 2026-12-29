@@ -98,7 +98,7 @@ export function castToCents(value: string, ctx: InfoField): Number {
   return Math.trunc(num * 100)
 }
 
-export type PaymentImport = {
+type PaymentImportRow = {
   paymentDate: string;
   amount: number;
   description: string;
@@ -113,9 +113,9 @@ export type PaymentImport = {
  * @param filePath The full path to the CSV file to import data from
  * @returns A Promise with an array of the csv rows
  */
-export function parseCSV(filePath: string): Promise<PaymentImport[]> {
+export function parseCSV(filePath: string): Promise<PaymentImportRow[]> {
   return new Promise((resolve, reject) => {
-    const rows: PaymentImport[] = []
+    const rows: PaymentImportRow[] = []
     fs.createReadStream(filePath)
       .pipe(parse({
         columns: true,
@@ -133,7 +133,7 @@ export function parseCSV(filePath: string): Promise<PaymentImport[]> {
           }
         }
       }))
-      .on('data', (row: PaymentImport) => rows.push(row))
+      .on('data', (row: PaymentImportRow) => rows.push(row))
       .on('end', () => resolve(rows))
       .on('error', error => reject(error))
     })
@@ -221,29 +221,28 @@ async function createNewCategories(categories: string[]): Promise<CategoryMap> {
   return categoryMap
 }
 
-// TODO: fix the naming here. Also, look at PaymentImport
-type Payment = {
-  paymentDate: string;
+type NewPayment = {
+  payment_date: string;
   amount: number;
   description: string;
-  categoryId: number;
+  category_id: number;
 }
 
 /**
  * Inserts new payment data into the database
  *
- * @param payments An array of payment data
+ * @param newPayments An array of payment data
  */
-async function createNewPayments(payments: Payment[]): Promise<void> {
+async function createNewPayments(newPayments: NewPayment[]): Promise<void> {
 
   const db = new sqlite3.Database(DB, error => {
     if (error) throw error
   })
 
-  const insert = (p: Payment): Promise<void> => {
+  const insert = (np: NewPayment): Promise<void> => {
     return new Promise((resolve, reject) => {
       const sql = 'INSERT INTO Payments (payment_date, amount, description, category_id) VALUES (?, ?, ?, ?);'
-      const params = [p.paymentDate, p.amount, p.description, p.categoryId]
+      const params = [np.payment_date, np.amount, np.description, np.category_id]
       db.run(sql, params, (error) => {
         if (error) reject(error)
         else resolve(undefined)
@@ -251,9 +250,10 @@ async function createNewPayments(payments: Payment[]): Promise<void> {
     })
   }
 
-  for (const payment of payments) {
+  // TODO: OPTIMIZE - can the insert be done in a single query?
+  for (const np of newPayments) {
     try {
-      await insert(payment)
+      await insert(np)
     } catch (error) {
       db.close()
       throw error
@@ -270,7 +270,7 @@ async function createNewPayments(payments: Payment[]): Promise<void> {
  *
  * @param rows The parsed and validated import data
  */
-async function writeToDatabase(importRows: PaymentImport[]): Promise<void> {
+async function writeToDatabase(importRows: PaymentImportRow[]): Promise<void> {
 
   const importCategoryNames = importRows.map(row => row.categoryName)
   const uniqueImportCategoryNames = new Set(importCategoryNames)
@@ -291,17 +291,14 @@ async function writeToDatabase(importRows: PaymentImport[]): Promise<void> {
   existingCategories = Object.assign(existingCategories, newCategoryMap)
 
   // prep payment data for insert
-  const payments = importRows.map(row => {
-    const payment: Payment = {
-      paymentDate: row.paymentDate,
-      amount: row.amount,
-      description: row.description,
-      categoryId: existingCategories[row.categoryName]
-    }
-    return payment
-  })
+  const newPayments: NewPayment[] = importRows.map(row => ({
+    payment_date: row.paymentDate,
+    amount: row.amount,
+    description: row.description,
+    category_id: existingCategories[row.categoryName]
+  }))
 
-  await createNewPayments(payments)
+  await createNewPayments(newPayments)
 
   return
 }
