@@ -40,7 +40,6 @@ const INSERT_DEFAULT_CATEGORIES = `INSERT INTO Categories (name) VALUES ('Uncate
  * the initial create table scripts.
  *
  * @param dbPath Location to create new Sqlite database
- * @returns An empty Promise
  */
 export default function createNewDatabase(dbPath: string): Promise<void> {
   return new Promise((resolve, reject) => {

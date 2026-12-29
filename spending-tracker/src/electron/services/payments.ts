@@ -145,7 +145,12 @@ export function getExpensesForMonth(month: string): Promise<Payment[]> {
   })
 }
 
-export function updatePayment(payment: Payment): Promise<void> {
+/**
+ * Updates the given Payment in the database with the values provided
+ *
+ * @param p An instance of a Payment
+ */
+export function updatePayment(p: Payment): Promise<void> {
   return new Promise((resolve, reject) => {
 
     const db = new sqlite3.Database(DB, error => {
@@ -160,10 +165,18 @@ export function updatePayment(payment: Payment): Promise<void> {
         category_id = ?
       WHERE payment_id = ?
     `
-    // TODO: verify payment_date is not modified due to ui timezone
-    // TODO: commit the update
 
-    db.close()
-    resolve()
+    // TODO: verify payment_date is not modified by to ui timezone
+    const params = [p.date, p.amount, p.description, p.category.id, p.id]
+
+    db.run(sql, params, (error) => {
+      db.close()
+      if (error) {
+        reject(error)
+      } else {
+        // TODO: add logging
+        resolve()
+      }
+    })
   })
 }

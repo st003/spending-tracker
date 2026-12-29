@@ -36,7 +36,6 @@ export async function initDatabase() {
  * Creates the database backup directory if not available
  *
  * @param backupDirPath full path (including directory name) for the location to save backups
- * @returns 
  */
 function initBackupLocation(backupDirPath: string): Promise<void> {
   return new Promise((resolve, reject) => {
