@@ -132,3 +132,26 @@ export function getExpensesForMonth(month: string): Promise<Payment[]> {
     })
   })
 }
+
+export function updatePayment(payment: Payment): Promise<void> {
+  return new Promise((resolve, reject) => {
+
+    const db = new sqlite3.Database(DB, error => {
+      if (error) reject(error)
+    })
+
+    const sql = `
+      UPDATE Payments SET
+        payment_date = ?,
+        amount = ?,
+        description = ?,
+        category_id = ?
+      WHERE payment_id = ?
+    `
+    // TODO: verify payment_date is not modified due to ui timezone
+    // TODO: commit the update
+
+    db.close()
+    resolve()
+  })
+}
