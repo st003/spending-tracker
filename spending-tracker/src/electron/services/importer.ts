@@ -221,6 +221,7 @@ async function createNewCategories(categories: string[]): Promise<CategoryMap> {
   return categoryMap
 }
 
+// TODO: fix the naming here. Also, look at PaymentImport
 type Payment = {
   paymentDate: string;
   amount: number;

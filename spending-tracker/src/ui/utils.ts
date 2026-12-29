@@ -88,11 +88,11 @@ export function getSumOfPaymentsByCategory(payments: Payment[]): PaymentCategory
 
   const categories: Categories = {}
 
-  for (const exp of payments) {
-    if (exp.category in categories) {
-      categories[exp.category] += Math.abs(exp.amount)
+  for (const p of payments) {
+    if (p.category.name in categories) {
+      categories[p.category.name] += Math.abs(p.amount)
     } else {
-      categories[exp.category] = Math.abs(exp.amount)
+      categories[p.category.name] = Math.abs(p.amount)
     }
   }
 

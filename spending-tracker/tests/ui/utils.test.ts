@@ -64,24 +64,33 @@ test('getSumOfPaymentsByCategory - check sums', () => {
   const payments: Payment[] = [
     {
       id: 1,
-      description: 'test 1',
-      category: 'category 1',
+      date: new Date(),
       amount: 50,
-      date: new Date()
+      description: 'test 1',
+      category: {
+        id: 1,
+        name: 'category 1'
+      }
     },
     {
       id: 2,
-      description: 'test 2',
-      category: 'category 1',
+      date: new Date(),
       amount: 75,
-      date: new Date()
+      description: 'test 2',
+      category: {
+        id: 1,
+        name: 'category 1'
+      }
     },
     {
       id: 3,
-      description: 'test 2',
-      category: 'category 2',
+      date: new Date(),
       amount: 100,
-      date: new Date()
+      description: 'test 3',
+      category: {
+        id: 2,
+        name: 'category 2'
+      }
     }
   ]
 
@@ -98,21 +107,27 @@ test('getSumOfPaymentsByCategory - check sums', () => {
 
 test('sortPaymentData - check equal', () => {
 
-    const a: Payment = {
+  const a: Payment = {
+    id: 1,
+    date: new Date(),
+    amount: 50,
+    description: 'test 1',
+    category: {
       id: 1,
-      description: 'test 1',
-      category: 'category 1',
-      amount: 50,
-      date: new Date()
+      name: 'category 1'
     }
+  }
 
-    const b: Payment = {
-      id: 2,
-      description: 'test 2',
-      category: 'category 1',
-      amount: 50,
-      date: new Date()
+  const b: Payment = {
+    id: 2,
+    date: new Date(),
+    amount: 50,
+    description: 'test 2',
+    category: {
+      id: 1,
+      name: 'category 1'
     }
+  }
 
   const result = sortPaymentData('amount', 'asc', a, b)
   expect(result).toBe(0)
@@ -120,21 +135,27 @@ test('sortPaymentData - check equal', () => {
 
 test('sortPaymentData - check asc', () => {
 
-    const a: Payment = {
+  const a: Payment = {
+    id: 1,
+    date: new Date(),
+    amount: 50,
+    description: 'test 1',
+    category: {
       id: 1,
-      description: 'test 1',
-      category: 'category 1',
-      amount: 50,
-      date: new Date()
+      name: 'category 1'
     }
+  }
 
-    const b: Payment = {
-      id: 2,
-      description: 'test 2',
-      category: 'category 1',
-      amount: 75,
-      date: new Date()
+  const b: Payment = {
+    id: 2,
+    date: new Date(),
+    amount: 75,
+    description: 'test 2',
+    category: {
+      id: 1,
+      name: 'category 1'
     }
+  }
 
   const result = sortPaymentData('amount', 'asc', a, b)
   expect(result).toBe(-1)
@@ -142,21 +163,27 @@ test('sortPaymentData - check asc', () => {
 
 test('sortPaymentData - check desc', () => {
 
-    const a: Payment = {
+  const a: Payment = {
+    id: 1,
+    date: new Date(),
+    amount: 50,
+    description: 'test 1',
+    category: {
       id: 1,
-      description: 'test 1',
-      category: 'category 1',
-      amount: 50,
-      date: new Date()
+      name: 'category 1'
     }
+  }
 
-    const b: Payment = {
-      id: 2,
-      description: 'test 2',
-      category: 'category 1',
-      amount: 75,
-      date: new Date()
+  const b: Payment = {
+    id: 2,
+    date: new Date(),
+    amount: 75,
+    description: 'test 2',
+    category: {
+      id: 1,
+      name: 'category 1'
     }
+  }
 
   const result = sortPaymentData('amount', 'desc', a, b)
   expect(result).toBe(1)

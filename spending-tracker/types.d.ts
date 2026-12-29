@@ -8,7 +8,7 @@ type Payment = {
   date: Date
   amount: number
   description: string
-  category?: Category
+  category: Category
 }
 
 type NetIncome = {

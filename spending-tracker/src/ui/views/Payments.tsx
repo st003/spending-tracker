@@ -167,14 +167,14 @@ interface EditPaymentDialogProps {
 function EditPaymentDialog({ open, payment, categories, handleClose }: EditPaymentDialogProps): React.JSX.Element {
 
   const [description, setDescription] = useState(payment?.description ?? '')
-  const [category, setCategory] = useState(payment?.category ?? '')
+  const [categoryId, setCategoryId] = useState(payment?.category.id ?? 0)
   const [amount, setAmount] = useState((payment?.amount ?? 0.00) / 100)
   const [date, setDate] = useState((payment?.date) ? formatDateYYYYMMDD(payment.date) : '')
 
   const categoryOptions = categories.map(c => (
     <option
       key={c.id}
-      value={c.name}
+      value={c.id}
     >{c.name}</option>
   ))
 
@@ -196,8 +196,8 @@ function EditPaymentDialog({ open, payment, categories, handleClose }: EditPayme
           <label className='FormLabel'>Category</label>
           <select
             className='FormInput'
-            value={category}
-            onChange={event => setCategory(event.target.value)}
+            value={categoryId}
+            onChange={event => setCategoryId(Number(event.target.value))}
           >
             {categoryOptions}
           </select>
@@ -308,7 +308,7 @@ function PaymentItemsTable({ payments, categories }: PaymentItemsTableProps): Re
     <TableRow key={p.id}>
       <TableCell>{p.description}</TableCell>
       <TableCell>
-        <CopyContainer value={p.category} toolTipPlacement='left' />
+        <CopyContainer value={p.category.name} toolTipPlacement='left' />
       </TableCell>
       <TableCell>
         <AmountCell amount={p.amount} />
