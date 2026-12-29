@@ -5,10 +5,10 @@ type Category = {
 
 type Payment = {
   id: number
-  description: string
-  category: string
-  amount: number
   date: Date
+  amount: number
+  description: string
+  category?: Category
 }
 
 type NetIncome = {

@@ -8,5 +8,5 @@ export type PaymentDB = {
   description: string
   amount: number
   payment_date: string
-  category_name: string
+  category_id: number
 }

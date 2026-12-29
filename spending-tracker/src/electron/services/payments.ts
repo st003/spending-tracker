@@ -32,6 +32,10 @@ function getMonthRange(isoYYYYMM: string): string[] {
   return [thisMonth, nextMonth]
 }
 
+type PaymentCategoryDB = PaymentDB & {
+  category_name: string
+}
+
 /**
  * Returns the all payments for a given month
  *
@@ -47,20 +51,21 @@ export function getPaymentsForMonth(month: string): Promise<Payment[]> {
 
     const sql = `
       SELECT
-        P.id,
-        P.description,
-        P.amount,
-        P.payment_date,
-        C.name AS category_name
-      FROM Payments P
-      JOIN Categories C ON C.id = P.category_id
-      WHERE P.payment_date >= ?
-      AND P.payment_date < ?
+        p.id,
+        p.payment_date,
+        p.amount,
+        p.description,
+        p.category_id,
+        c.name AS category_name
+      FROM Payments p
+      JOIN Categories c ON c.id = p.category_id
+      WHERE p.payment_date >= ?
+      AND p.payment_date < ?
     `
 
     const params = getMonthRange(month)
 
-    db.all(sql, params, (error, rows: PaymentDB[]) => {
+    db.all(sql, params, (error, rows: PaymentCategoryDB[]) => {
 
       if (error) {
         db.close()
@@ -69,10 +74,13 @@ export function getPaymentsForMonth(month: string): Promise<Payment[]> {
       } else {
         const payments: Payment[] = rows.map(row => ({
           id: row.id,
-          description: row.description,
-          category: row.category_name,
+          date: new Date(row.payment_date),
           amount: row.amount,
-          date: new Date(row.payment_date)
+          description: row.description,
+          category: {
+            id: row.category_id,
+            name: row.category_name,
+          }
         }))
 
         db.close()
@@ -97,21 +105,22 @@ export function getExpensesForMonth(month: string): Promise<Payment[]> {
 
     const sql = `
       SELECT
-        P.id,
+        p.id,
+        p.payment_date,
+        p.amount,
         P.description,
-        P.amount,
-        P.payment_date,
-        C.name AS category_name
-      FROM Payments P
-      JOIN Categories C ON C.id = P.category_id
-      WHERE P.amount < 0
-      AND P.payment_date >= ?
-      AND P.payment_date < ?
+        p.category_id,
+        c.name AS category_name
+      FROM Payments p
+      JOIN Categories c ON c.id = p.category_id
+      WHERE p.amount < 0
+      AND p.payment_date >= ?
+      AND p.payment_date < ?
     `
 
     const params = getMonthRange(month)
 
-    db.all(sql, params, (error, rows: PaymentDB[]) => {
+    db.all(sql, params, (error, rows: PaymentCategoryDB[]) => {
 
       if (error) {
         db.close()
@@ -120,10 +129,13 @@ export function getExpensesForMonth(month: string): Promise<Payment[]> {
       } else {
         const expenses: Payment[] = rows.map(row => ({
           id: row.id,
-          description: row.description,
-          category: row.category_name,
+          date: new Date(row.payment_date),
           amount: row.amount,
-          date: new Date(row.payment_date)
+          description: row.description,
+          category: {
+            id: row.category_id,
+            name: row.category_name
+          }
         }))
 
         db.close()
