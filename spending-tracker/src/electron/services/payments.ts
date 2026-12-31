@@ -146,6 +146,59 @@ export function getExpensesForMonth(month: string): Promise<Payment[]> {
 }
 
 /**
+ * Retrieves a single Payment by the id
+ *
+ * @param id The id of the desired Payment
+ */
+export function getPayment(id: number): Promise<Payment> {
+  return new Promise((resolve, reject) => {
+
+    const db = new sqlite3.Database(DB, error => {
+      if (error) reject(error)
+    })
+
+    const sql = `
+      SELECT
+        p.id,
+        p.payment_date,
+        p.amount,
+        P.description,
+        p.category_id,
+        c.name AS category_name
+      FROM Payments p
+      JOIN Categories c ON c.id = p.category_id
+      WHERE p.payment_id = ?
+    `
+
+    const params = [id]
+
+    db.get(sql, params, (error, row: PaymentCategoryDB) => {
+      db.close()
+
+      if (error) {
+        reject(error)
+
+      } else if (!row) {
+        reject(new Error(`Payment with id ${id} could not be found`))
+
+      } else {
+        const payment: Payment = {
+          id: row.id,
+          date: new Date(row.payment_date),
+          amount: row.amount,
+          description: row.description,
+          category: {
+            id: row.category_id,
+            name: row.category_name
+          }
+        }
+        resolve(payment)
+      }
+    })
+  })
+}
+
+/**
  * Updates the given Payment in the database with the values provided
  *
  * @param p An instance of a Payment
