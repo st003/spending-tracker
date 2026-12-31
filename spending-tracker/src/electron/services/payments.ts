@@ -1,3 +1,4 @@
+import log from 'electron-log/main.js'
 import sqlite3 from 'sqlite3'
 
 import { DB } from '../db/index.js'
@@ -268,8 +269,17 @@ export function updatePayment(p: Payment): Promise<void> {
       db.close()
       if (error) {
         reject(error)
+
       } else {
-        // TODO: add logging
+        // log changes for auditing
+        const diff = getPaymentDiff(before, p)
+        let log: string = '\n\n'
+        for (const key of Object.keys(diff)) {
+          const typedKey = key as keyof Payment
+          log += `${typedKey} changed from ${before[typedKey]} to ${p[typedKey]} for Payment with id: ${p.id}'n`
+        }
+        log += '\n'
+
         resolve()
       }
     })
