@@ -198,13 +198,55 @@ export function getPayment(id: number): Promise<Payment> {
   })
 }
 
+type DeepPartial<T> = T extends object
+  ? { [P in keyof T]?: DeepPartial<T[P]> }
+  : T;
+
+type PaymentDiff = DeepPartial<Payment>
+type CategoryDiff = Partial<Category>
+
+/**
+ * Compares two Payments and returns an object containing the fields which are different
+ * in the second object.
+ *
+ * @param a An instance of a Payment
+ * @param b A second instance of a Payment
+ * @returns A parial Payment object containing only the fields which are different in the second object
+ */
+export function getPaymentDiff(a: Payment, b: Payment): PaymentDiff {
+  const diff: PaymentDiff = {}
+
+  // warning! smooth-brained code incoming. I tried getting this to be dynamic but dates and nested
+  // objects proved to be a challenge. If the Payment object get's more complicated or I want to diff
+  // other objects I will revisit. But for now, this is simple and type-safe.
+  if (a.id !== b.id)                         diff.id          = b.id
+  if (a.date.getTime() !== b.date.getTime()) diff.date        = b.date
+  if (a.amount !== b.amount)                 diff.amount      = b.amount
+  if (a.description !== b.description)       diff.description = b.description
+
+  const category: CategoryDiff = {}
+  if (a.category.id !== b.category.id)       category.id      = b.category.id
+  if (a.category.name !== b.category.name)   category.name    = b.category.name
+
+  if (category.id || category.name) diff.category = category
+
+  return diff
+}
+
 /**
  * Updates the given Payment in the database with the values provided
  *
  * @param p An instance of a Payment
  */
 export function updatePayment(p: Payment): Promise<void> {
-  return new Promise((resolve, reject) => {
+  return new Promise(async (resolve, reject) => {
+
+    let before: Payment
+    try {
+      before = await getPayment(p.id)
+    } catch (error) {
+      reject(error)
+    }
 
     const db = new sqlite3.Database(DB, error => {
       if (error) reject(error)
