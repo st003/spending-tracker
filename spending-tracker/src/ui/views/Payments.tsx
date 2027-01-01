@@ -171,6 +171,35 @@ function EditPaymentDialog({ open, payment, categories, handleClose }: EditPayme
   const [amount, setAmount] = useState((payment?.amount ?? 0.00) / 100)
   const [date, setDate] = useState((payment?.date) ? formatDateYYYYMMDD(payment.date) : '')
 
+  const handleSave = async () => {
+
+    if (!payment) {
+      // TODO: message feedback
+      console.error('Payment cannot be null')
+      return
+    }
+
+    const payload: Payment = {
+      id: payment.id,
+      date: new Date(date), // TODO: verify the timezone on this
+      amount: amount * 100, // TODO: verify convert amount to cents
+      description: description,
+      category: {
+        id: categoryId,
+        name: '' // TODO: how to get the category name?
+      }
+    }
+
+    const res = await window.electronAPI.updatePayment(payload)
+
+    // TODO: message feedback
+    if (res.error) {
+      console.error(res.message)
+    } else {
+      console.log('success!')
+    }
+  }
+
   const categoryOptions = categories.map(c => (
     <option
       key={c.id}
@@ -219,7 +248,7 @@ function EditPaymentDialog({ open, payment, categories, handleClose }: EditPayme
         </FormGroup>
       </DialogContent>
       <DialogActions>
-        <Button>Save</Button>
+        <Button onClick={handleSave}>Save</Button>
         <Button onClick={handleClose}>Close</Button>
       </DialogActions>
     </Dialog>

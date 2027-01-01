@@ -85,6 +85,8 @@ async function createWindow() {
   ipcMain.handle('updatePayment', async (_, payment: Payment) => {
     try {
       await updatePayment(payment)
+      return { error: false, message: '' }
+
     } catch (error) {
       log.error(error)
       if (error instanceof Error) {

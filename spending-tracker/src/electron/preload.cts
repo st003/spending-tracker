@@ -31,5 +31,5 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // categories
   getAllCategories: () => ipcRenderer.invoke('getAllCategories'),
   // payments
-  updatePayment: (payment: Payment) => ipcRenderer.invoke('updatePayment') 
+  updatePayment: (payment: Payment) => ipcRenderer.invoke('updatePayment')
 })

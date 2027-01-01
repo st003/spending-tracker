@@ -168,7 +168,7 @@ export function getPayment(id: number): Promise<Payment> {
         c.name AS category_name
       FROM Payments p
       JOIN Categories c ON c.id = p.category_id
-      WHERE p.payment_id = ?
+      WHERE p.id = ?
     `
 
     const params = [id]
@@ -259,10 +259,10 @@ export function updatePayment(p: Payment): Promise<void> {
         amount = ?,
         description = ?,
         category_id = ?
-      WHERE payment_id = ?
+      WHERE id = ?
     `
 
-    const params = [p.date, p.amount, p.description, p.category.id, p.id]
+    const params = [p.date.toISOString(), p.amount, p.description, p.category.id, p.id]
 
     db.run(sql, params, (error) => {
       db.close()
