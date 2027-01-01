@@ -6,7 +6,7 @@ import log from 'electron-log/main.js'
 import { getPreloadScriptPath, initLogger, initMenu } from './setup.js'
 import { initDatabase } from './db/index.js'
 import { getAllCategories } from './services/categories.js'
-import { getExpensesForMonth, getPaymentsForMonth } from './services/payments.js'
+import { getExpensesForMonth, getPaymentsForMonth, updatePayment } from './services/payments.js'
 import { importData, selectImportFile } from './services/importer.js'
 import { getNetIncome } from './services/netIncome.js'
 
@@ -82,6 +82,19 @@ async function createWindow() {
     }
   })
 
+  ipcMain.handle('updatePayment', async (_, payment: Payment) => {
+    try {
+      await updatePayment(payment)
+    } catch (error) {
+      log.error(error)
+      if (error instanceof Error) {
+        return { error: true, message: error.message }
+      } else {
+        return { error: true, message: 'An unknown error occured. See logs for details' }
+      }
+    }
+  })
+
   ipcMain.handle('selectImportFile', async () => {
     const filePath = await selectImportFile(mainWindow)
     if (filePath) importFile = filePath
@@ -95,12 +108,10 @@ async function createWindow() {
       return { error: false, message: '' }
 
     } catch (error) {
-
+      log.error(error)
       if (error instanceof Error) {
-        log.error(error)
         return { error: true, message: error.message }
       } else {
-        log.error(error)
         return { error: true, message: 'An unknown error occured. See logs for details' }
       }
     }

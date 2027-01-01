@@ -208,11 +208,11 @@ type CategoryDiff = Partial<Category>
 
 /**
  * Compares two Payments and returns an object containing the fields which are different
- * in the second object.
+ * in the second Payment.
  *
  * @param a An instance of a Payment
  * @param b A second instance of a Payment
- * @returns A parial Payment object containing only the fields which are different in the second object
+ * @returns An object containing only the fields which are different in the second Payment
  */
 export function getPaymentDiff(a: Payment, b: Payment): PaymentDiff {
   const diff: PaymentDiff = {}
@@ -262,7 +262,6 @@ export function updatePayment(p: Payment): Promise<void> {
       WHERE payment_id = ?
     `
 
-    // TODO: verify payment_date is not modified by to ui timezone
     const params = [p.date, p.amount, p.description, p.category.id, p.id]
 
     db.run(sql, params, (error) => {

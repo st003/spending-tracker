@@ -29,5 +29,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   getNetIncome: (range: 'month'|'year', start: string, end: string) => ipcRenderer.invoke('getNetIncome', range, start, end),
   getPaymentsForMonth: (isoYYYYMM: string) => ipcRenderer.invoke('getPaymentsForMonth', isoYYYYMM),
   // categories
-  getAllCategories: () => ipcRenderer.invoke('getAllCategories')
+  getAllCategories: () => ipcRenderer.invoke('getAllCategories'),
+  // payments
+  updatePayment: (payment: Payment) => ipcRenderer.invoke('updatePayment') 
 })
