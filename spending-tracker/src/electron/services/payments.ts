@@ -270,14 +270,16 @@ export function updatePayment(p: Payment): Promise<void> {
         reject(error)
 
       } else {
+
         // log changes for auditing
         const diff = getPaymentDiff(before, p)
-        let log: string = '\n\n'
+        let message: string = '\n\n'
         for (const key of Object.keys(diff)) {
           const typedKey = key as keyof Payment
-          log += `${typedKey} changed from ${before[typedKey]} to ${p[typedKey]} for Payment with id: ${p.id}'n`
+          message += `${typedKey} changed from ${before[typedKey]} to ${p[typedKey]} for Payment with id: ${p.id}'n`
         }
-        log += '\n'
+        message += '\n'
+        log.info(message)
 
         resolve()
       }
